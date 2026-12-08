@@ -30,5 +30,5 @@ Thumbs.db
 *.tmp
 *.bak
 
-throttle.ctl
+throttle.ctrl
 apicache/

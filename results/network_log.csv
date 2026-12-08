@@ -1,0 +1,6 @@
+﻿timestamp,url,status_code,attempt,elapsed_ms,wait_seconds,via_proxy,result
+2026-12-08T21:13:23.444068+00:00,https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q649&props=labels%7Cdescriptions&languages=ru&format=json,200,1,845.17,0,False,success
+2026-12-08T21:29:38.031639+00:00,http://localhost:8000/ok,200,1,2088.08,0,False,success
+2026-12-08T21:29:45.732557+00:00,http://localhost:8000/headers,200,1,2039.2,0,False,success
+2026-12-08T21:37:29.228161+00:00,https://ru.wikipedia.org/w/api.php?action=query&titles=%D0%A3%D1%84%D0%B0&prop=info&format=json,200,1,1088.4,0,False,success
+2026-12-08T21:42:54.426045+00:00,https://ru.wikipedia.org/w/api.php?action=query&titles=%D0%9B%D0%90%D0%914+-+%D0%BD%D0%B5%D1%81%D1%83%D1%89%D0%B5%D1%81%D1%82%D0%B2%D1%83%D1%8E%D1%89%D0%B0%D1%8F+%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D0%B0&prop=info&format=json&maxlag=5,200,1,1318.09,0,False,success
