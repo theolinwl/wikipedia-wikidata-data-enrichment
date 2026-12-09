@@ -7,9 +7,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 13274285,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 55.75055555555556,
-        "longitude": 37.6175
+        "longitude": 37.6175,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:49:36.874099+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Санкт-Петербург",
@@ -19,9 +23,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 5652922,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 59.95,
-        "longitude": 30.316666666667
+        "longitude": 30.316666666667,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:49:45.429315+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Казань",
@@ -31,9 +39,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1329825,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 55.790833333333,
-        "longitude": 49.114444444444
+        "longitude": 49.114444444444,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:49:50.737501+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Нижний Новгород",
@@ -43,9 +55,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1198245,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 56.326944444444,
-        "longitude": 44.0075
+        "longitude": 44.0075,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:49:52.864065+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Екатеринбург",
@@ -55,9 +71,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1468833,
-        "population_date": "+00000002018-00-00T00:00:00Z",
+        "population_date": "2018",
         "latitude": 56.83555555555556,
-        "longitude": 60.61277777777778
+        "longitude": 60.61277777777778,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:49:55.294730+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Новосибирск",
@@ -67,9 +87,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1637266,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 55.033333333333,
-        "longitude": 82.916666666667
+        "longitude": 82.916666666667,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:49:57.908931+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Красноярск",
@@ -79,9 +103,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1092851,
-        "population_date": "+00000002021-00-00T00:00:00Z",
+        "population_date": "2021",
         "latitude": 56.00888888888889,
-        "longitude": 92.87194444444444
+        "longitude": 92.87194444444444,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:01.004105+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Ростов-на-Дону",
@@ -91,9 +119,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1143123,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 47.2225,
-        "longitude": 39.71
+        "longitude": 39.71,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:04.390429+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Краснодар",
@@ -103,9 +135,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1154885,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 45.033333333333,
-        "longitude": 38.983333333333
+        "longitude": 38.983333333333,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:07.667241+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Самара",
@@ -115,9 +151,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1154223,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 53.183333333333,
-        "longitude": 50.116666666667
+        "longitude": 50.116666666667,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:10.814986+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Воронеж",
@@ -127,9 +167,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1041722,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 51.671666666667,
-        "longitude": 39.210555555556
+        "longitude": 39.210555555556,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:13.007342+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Пермь",
@@ -139,9 +183,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1027518,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 58.013888888889,
-        "longitude": 56.248888888889
+        "longitude": 56.248888888889,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:18.612724+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Челябинск",
@@ -151,9 +199,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1176770,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 55.15,
-        "longitude": 61.4
+        "longitude": 61.4,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:21.581362+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Уфа",
@@ -163,9 +215,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1144809,
-        "population_date": "+00000002021-10-01T00:00:00Z",
+        "population_date": "2021-10-01",
         "latitude": 54.72611111111111,
-        "longitude": 55.9475
+        "longitude": 55.9475,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:25.118505+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Омск",
@@ -175,9 +231,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 1101367,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 54.966666666667,
-        "longitude": 73.383333333333
+        "longitude": 73.383333333333,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:27.453540+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Тюмень",
@@ -187,9 +247,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 872077,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 57.15,
-        "longitude": 65.533333333333
+        "longitude": 65.533333333333,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:30.058006+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Владивосток",
@@ -199,9 +263,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 591628,
-        "population_date": "+00000002024-01-01T00:00:00Z",
+        "population_date": "2024-01-01",
         "latitude": 43.115,
-        "longitude": 131.8852777777778
+        "longitude": 131.8852777777778,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:33.397237+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Иркутск",
@@ -211,9 +279,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 605708,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 52.28916666666667,
-        "longitude": 104.28
+        "longitude": 104.28,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:36.117733+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Томск",
@@ -223,9 +295,13 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 544566,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 56.488611111111,
-        "longitude": 84.952222222222
+        "longitude": 84.952222222222,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:38.530927+00:00",
+        "status": "ok",
+        "error_reason": null
     },
     {
         "wiki_title": "Ярославль",
@@ -235,8 +311,12 @@
         "country_qid": "Q159",
         "country_name": "Россия",
         "population": 563717,
-        "population_date": "+00000002025-01-01T00:00:00Z",
+        "population_date": "2025-01-01",
         "latitude": 57.62638888888889,
-        "longitude": 39.89333333333333
+        "longitude": 39.89333333333333,
+        "instance_of_qids": null,
+        "retrieved_at": "2026-12-09T20:50:40.891962+00:00",
+        "status": "ok",
+        "error_reason": null
     }
 ]

@@ -1,4 +1,16 @@
 import pywikibot
+from datetime import datetime, timezone
+from pywikibot import exceptions as pwb_exc
+
+
+def format_wbtime(t):
+    """WbTime -> '2025-01-01' / '2021-10' / '2018' по точности значения."""
+    p = pywikibot.WbTime.PRECISION
+    if t.precision >= p['day']:
+        return f'{t.year:04d}-{t.month:02d}-{t.day:02d}'
+    if t.precision == p['month']:
+        return f'{t.year:04d}-{t.month:02d}'
+    return f'{t.year:04d}'
 
 
 class WikidataClient:
@@ -7,29 +19,49 @@ class WikidataClient:
         self.repo = self.site.data_repository()
 
     def get_item(self, wiki_title):
-        page = pywikibot.Page(self.site, wiki_title)
-        item = pywikibot.ItemPage.fromPage(page)
-        item.get()
+        result = {
+            'wiki_title': wiki_title, 'qid': None, 'labels': None,
+            'description': None, 'country_qid': None, 'country_name': None,
+            'population': None, 'population_date': None,
+            'latitude': None, 'longitude': None, 'instance_of_qids': None,
+            'retrieved_at': datetime.now(timezone.utc).isoformat(),
+            'status': 'ok', 'error_reason': None
+        }
 
-        return {
-            'wiki_title': wiki_title,
-            'qid': item.id,
-            'labels': item.labels.get('ru'),
-            'description': item.descriptions.get('ru'),
+        try:
+            page = pywikibot.Page(self.site, wiki_title)
+            item = pywikibot.ItemPage.fromPage(page)
+            item.get()
+        except pwb_exc.NoPageError:
+            result.update(
+                status='no_item',
+                error_reason='Нет статьи или элемента Wikidata'
+            )
+            return result
+        except pwb_exc.IsRedirectPageError:
+            result.update(
+                status='redirect', error_reason='Страница является редиректом'
+            )
+            return result
+        except pwb_exc.Error as e:
+            result.update(status='error', error_reason=str(e))
+            return result
+
+        result.update(
+            qid=item.id,
+            labels=item.labels.get('ru'),
+            description=item.descriptions.get('ru'),
             **self.get_country(item),
             **self.get_population(item),
             **self.get_coordinates(item)
-
-        }
+        )
+        return result
 
     def get_country(self, item):
         claim = item.get_best_claim('P17')
 
-        if not claim:
-            return {
-                'country_qid': None,
-                'country_name': None
-            }
+        if claim is None or claim.getTarget() is None:
+            return {'country_qid': None, 'country_name': None}
 
         country_item = claim.getTarget()
         country_item.get()
@@ -40,51 +72,39 @@ class WikidataClient:
         }
 
     def get_population(self, item):
-        claims = item.claims.get('P1082', [])
+        dated = []
+        for claim in item.claims.get('P1082', []):
+            if claim.getRank() == 'deprecated':
+                continue
+            qualifiers = claim.qualifiers.get('P585', [])
+            when = qualifiers[0].getTarget() if qualifiers else None
+            if when is None or claim.getTarget() is None:
+                continue
+            dated.append((claim, when))
 
-        valid_claims = [
-            claim for claim in claims
-            if claim.getRank() != 'deprecated'
-        ]
+        if not dated:
+            return {'population': None, 'population_date': None}
 
-        dated_claims = []
-        for claim in valid_claims:
-            dates = claim.qualifiers.get('P585', [])
-
-            if dates:
-                date = dates[0].getTarget().toTimestr()
-                dated_claims.append((claim, date))
-
-        if dated_claims:
-            target_claim, population_date = max(
-                dated_claims,
-                key=lambda x: x[1]
-            )
-        elif valid_claims:
-            target_claim = valid_claims[0]
-            population_date = None
-        else:
-            return {
-                'population': None,
-                'population_date': None
-            }
-
+        claim, when = max(
+            dated,
+            key=lambda x: (x[1].year, x[1].month, x[1].day)
+        )
         return {
-            'population': int(target_claim.getTarget().amount),
-            'population_date': population_date
+            'population': int(claim.getTarget().amount),
+            'population_date': format_wbtime(when)
         }
 
     def get_coordinates(self, item):
-        claims = item.claims.get('P625', [])
-        if not claims:
+        claim = item.get_best_claim('P625')
+
+        if claim is None or claim.getTarget() is None:
             return {
                 'latitude': None,
                 'longitude': None
             }
 
-        target_coord = claims[0].getTarget()
-
+        coord = claim.getTarget()
         return {
-            'latitude': target_coord.lat,
-            'longitude': target_coord.lon
+            'latitude': coord.lat,
+            'longitude': coord.lon
         }

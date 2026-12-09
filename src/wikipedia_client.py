@@ -2,13 +2,9 @@ import wikipediaapi
 from datetime import datetime, timezone
 import time
 import pandas as pd
-from pathlib import Path
 import requests
 import json
-
-
-RAW_DIR = Path(__file__).resolve().parents[1] / 'data/raw/'
-RESULTS_DIR = Path(__file__).resolve().parents[1] / 'results'
+from src.config import RAW_DIR, RESULTS_DIR
 
 
 class WikipediaClient:
@@ -27,7 +23,7 @@ class WikipediaClient:
                 cached_pages = json.load(file)
 
                 self.cache = {
-                    page['wiki_title']: page 
+                    page['wiki_title']: page
                     for page in cached_pages
                 }
         else:
@@ -40,74 +36,48 @@ class WikipediaClient:
             if cached_page is not None:
                 print(f'Страница {wiki_title} получена из кеша.')
                 return cached_page
-        
+
         retrieved_at = datetime.now(timezone.utc).isoformat()
-        print(f'Страница {wiki_title} выполняется запрос к API')
+        print(f'Страница {wiki_title}: запрос к API')
+
+        result = {
+            'wiki_title': wiki_title, 'exists': None, 'title': None,
+            'url': None, 'summary': None, 'retrieved_at': retrieved_at,
+            'error': None, 'error_type': None, 'status_code': None
+        }
         try:
             page = self.wiki.page(wiki_title)
 
-            if not page.exists():
-                result = {
-                    'wiki_title': wiki_title,
-                    'exists': False,
-                    'title': None,
-                    'url': None,
-                    'summary': None,
-                    'retrieved_at': retrieved_at,
-                    'error': 'Page not found',
-                    'error_type': 'page_not_found',
-                    'status_code': None
-                }
+            if page.exists():
+                result.update(
+                    exists=True, title=page.title,
+                    url=page.fullurl, summary=page.summary[:300]
+                )
 
-            result = {
-                'wiki_title': wiki_title,
-                'exists': True,
-                'title': page.title,
-                'url': page.fullurl,
-                'summary': page.summary[:200],
-                'retrieved_at': retrieved_at,
-                'error': None,
-                'error_type': None,
-                'status_code': None
-            }
+            else:
+                result.update(
+                    exists=False, error='Page not found',
+                    error_type='page_not_found'
+                )
 
         except ValueError as e:
-            error_type = 'invalid_response'
-            error_message = str(e)
-            status_code = None
+            result.update(error=str(e), error_type='invalid_response')
 
         except requests.exceptions.HTTPError as e:
             status_code = (
                 e.response.status_code
                 if e.response is not None else None
             )
-            error_type = (
-                'rate_limit' if status_code == 429 else 'http_error'
+            result.update(
+                error=str(e), status_code=status_code,
+                error_type='rate_limit' if status_code == 429 else 'http_error'
             )
-            error_message = str(e)
 
         except requests.exceptions.RequestException as e:
-            error_type = 'network_error'
-            error_message = str(e)
-            status_code = None
+            result.update(error=str(e), error_type='network_error')
 
         except Exception as e:
-            error_type = 'unexpected_error'
-            error_message = str(e)
-            status_code = None
-
-        if 'result' not in locals():
-            result = {
-                'wiki_title': wiki_title,
-                'exists': None,
-                'title': None,
-                'url': None,
-                'summary': None,
-                'retrieved_at': retrieved_at,
-                'error': error_message,
-                'error_type': error_type,
-                'status_code': status_code
-            }
+            result.update(error=str(e), error_type='unexpected_error')
 
         if result['error_type'] in [None, 'page_not_found']:
             self.cache[wiki_title] = result
@@ -125,17 +95,20 @@ class WikipediaClient:
                 'timestamp': result['retrieved_at']
             })
 
-
     def get_pages(self, df, force_request=False):
         results = []
 
         for _, row in df.iterrows():
-            res = self.get_page(row['wiki_title'], force_request=force_request)
+            title = row['wiki_title']
+            from_cache = (
+                (not force_request) and self.get_cached_page(title) is not None
+            )
 
+            res = self.get_page(title, force_request=force_request)
             self.log_error(res)
             results.append(res)
 
-            if res['error_type'] is None:
+            if not from_cache:
                 time.sleep(1)
 
         return pd.DataFrame(results)

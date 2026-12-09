@@ -1,14 +1,10 @@
 import requests
-from pathlib import Path
 import time
 from datetime import datetime, timezone
 import pandas as pd
 from urllib.parse import urlparse
 from email.utils import parsedate_to_datetime
-
-
-USER_AGENT = 'WikiLab4/1.0 (https://github.com/theolinwl/wikipedia-wikidata-data-enrichment)'
-RESULTS_DIR = Path(__file__).resolve().parents[1] / 'results'
+from src.config import USER_AGENT, RESULTS_DIR, STUDENT_GROUP, MAX_ATTEMPTS
 
 
 class HTTPClient:
@@ -17,8 +13,7 @@ class HTTPClient:
 
         self.session.headers.update({
             'User-Agent': USER_AGENT,
-            'Accept': 'application/json',
-            'X-Student-Group': 'ID23-3 Data Engineering'
+            'Accept': 'application/json'
         })
 
         self.network_log = []
@@ -27,16 +22,30 @@ class HTTPClient:
         self.request_cache = {}
         self.request_intervals = []
 
-    def get(self, url, params=None, timeout=10, via_proxy=False, proxies=None):
+    def get(self, url, params=None, timeout=10, proxies=None):
         is_wikimedia = self.is_wikimedia_request(url)
-        cache_key = (url, tuple(sorted((params or {}).items())))
+        via_proxy = bool(proxies)
+
+        params = dict(params or {})
+        headers = {}
+        if is_wikimedia:
+            if urlparse(url).path.endswith('/w/api.php'):
+                params.setdefault('maxlag', 5)
+        else:
+            headers['X-Student-Group'] = STUDENT_GROUP
+
+        cache_key = (url, tuple(sorted(params.items())))
         if is_wikimedia and cache_key in self.request_cache:
-            return self.request_cache[cache_key]
+            cached = self.request_cache[cache_key]
+            self.log_request(cached.url, cached.status_code, 0,
+                             'cache_hit', via_proxy, attempt=0)
+
+            return cached
 
         attempt = 0
         wait_seconds = 0
 
-        while attempt < 3:
+        while attempt < MAX_ATTEMPTS:
             if is_wikimedia:
                 self.wait_interval()
 
@@ -48,6 +57,7 @@ class HTTPClient:
                 response = self.session.get(
                     url=url,
                     params=params,
+                    headers=headers,
                     timeout=timeout,
                     proxies=proxies
                 )
@@ -66,20 +76,26 @@ class HTTPClient:
                     wait_seconds
                 )
 
-                if response.status_code == 429:
-                    if attempt == 3:
-                        response.raise_for_status()
+                if response.status_code == 429 or self.is_maxlag(response):
+                    if attempt == MAX_ATTEMPTS:
+                        raise requests.exceptions.HTTPError(
+                            f'{response.status_code}: попытки исчерпаны',
+                            response=response
+                        )
                     delay = self.get_retry_delay(response)
 
                     if delay is None:
-                        raise requests.exceptions.HTTPError('429 without valid Retry-After')
+                        raise requests.exceptions.HTTPError(
+                            '429 без корректного Retry-After',
+                            response=response
+                        )
 
                     time.sleep(delay)
                     wait_seconds = delay
                     continue
 
                 if response.status_code in (500, 503):
-                    if attempt == 3:
+                    if attempt == MAX_ATTEMPTS:
                         response.raise_for_status()
 
                     delay = self.get_retry_delay(response)
@@ -94,7 +110,7 @@ class HTTPClient:
                 if is_wikimedia:
                     self.request_cache[cache_key] = response
                 return response
-    
+
             except requests.exceptions.RequestException as e:
                 if response is None:
                     elapsed_ms = round((time.time() - start_time) * 1000, 2)
@@ -111,7 +127,18 @@ class HTTPClient:
 
                 raise
 
-    def log_request(self, url, status_code, elapsed_ms, result, via_proxy, attempt=1, wait_seconds=2):
+    def is_maxlag(self, response):
+        if not response.ok or 'Retry-After' not in response.headers:
+            return False
+        try:
+            return response.json().get('error', {}).get('code') == 'maxlag'
+        except ValueError:
+            return False
+
+    def log_request(
+            self, url, status_code, elapsed_ms, result,
+            via_proxy, attempt=1, wait_seconds=2
+            ):
         self.network_log.append({
             'timestamp': datetime.now(timezone.utc).isoformat(),
             'url': url,
@@ -124,6 +151,7 @@ class HTTPClient:
         })
 
     def save_log(self):
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
         logs = pd.DataFrame(self.network_log)
 
         log_path = RESULTS_DIR / 'network_log.csv'

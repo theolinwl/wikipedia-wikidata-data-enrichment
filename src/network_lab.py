@@ -67,7 +67,7 @@ class NetworkLabHandler(BaseHTTPRequestHandler):
 
         elif self.path == '/error':
             self.send_json(500, {'error': 'Internal Server Error'})
-        
+
         elif self.path == '/error_recovery':
             NetworkLabHandler.error_requests += 1
 
@@ -75,6 +75,12 @@ class NetworkLabHandler(BaseHTTPRequestHandler):
                 self.send_json(500, {'error': 'Internal Server Error'})
             else:
                 self.send_json(200, {'status': 'ok'})
+
+        elif self.path == '/reset':
+            NetworkLabHandler.limited_requests = 0
+            NetworkLabHandler.unavailable_requests = 0
+            NetworkLabHandler.error_requests = 0
+            self.send_json(200, {'status': 'reset'})
 
         else:
             self.send_json(404, {'error': 'Unknown endpoint'})
