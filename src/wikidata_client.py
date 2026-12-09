@@ -23,7 +23,7 @@ class WikidataClient:
             'wiki_title': wiki_title, 'qid': None, 'labels': None,
             'description': None, 'country_qid': None, 'country_name': None,
             'population': None, 'population_date': None,
-            'latitude': None, 'longitude': None, 'instance_of_qids': None,
+            'latitude': None, 'longitude': None,
             'retrieved_at': datetime.now(timezone.utc).isoformat(),
             'status': 'ok', 'error_reason': None
         }
