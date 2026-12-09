@@ -1,0 +1,8 @@
+﻿metric,value
+total_cities,20.0
+cities_with_qid,20.0
+total_organizations,50.0
+enriched_organizations,50.0
+enrichment_rate_percent,100.0
+unmatched_organizations,0.0
+ambiguous_city_mappings,0.0
