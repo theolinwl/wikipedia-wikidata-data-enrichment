@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 from email.utils import parsedate_to_datetime
 
 
-USER_AGENT = 'WikiLab4/1.0 (https://github.com/theolinwl/wiki_lab4)'
+USER_AGENT = 'WikiLab4/1.0 (https://github.com/theolinwl/wikipedia-wikidata-data-enrichment)'
 RESULTS_DIR = Path(__file__).resolve().parents[1] / 'results'
 
 
