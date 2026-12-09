@@ -33,7 +33,7 @@ class ProxyHandler(BaseHTTPRequestHandler):
 
             self.send_response(response.status_code)
             self.send_header(
-                'Content-Type', response.headers.get('Content-Type')
+                'Content-Type', response.headers.get('Content-Type', 'application/json')
             )
             self.send_header('X-Lab-Proxy', 'passed')
             self.end_headers()

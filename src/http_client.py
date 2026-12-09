@@ -137,7 +137,7 @@ class HTTPClient:
 
     def log_request(
             self, url, status_code, elapsed_ms, result,
-            via_proxy, attempt=1, wait_seconds=2
+            via_proxy, attempt=1, wait_seconds=0
             ):
         self.network_log.append({
             'timestamp': datetime.now(timezone.utc).isoformat(),
