@@ -1,8 +1,8 @@
-﻿metric,value
-total_cities,20.0
-cities_with_qid,20.0
-total_organizations,50.0
-enriched_organizations,50.0
-enrichment_rate_percent,100.0
-unmatched_organizations,0.0
-ambiguous_city_mappings,0.0
+﻿Метрика,Значение
+Всего городов,20.0
+Городов с подтверждённым QID,20.0
+Всего организаций,50.0
+Успешно обогащенных организаций,50.0
+Доля успешно обогащённых организаций,100.0
+Количество неоднозначних сопоставлений,0.0
+Число отсутствующих значений,0.0
